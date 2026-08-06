@@ -1,9 +1,1 @@
-document.getElementById('next').onclick = function(){
-    let lists = document.querySelectorAll('.item');
-    document.getElementById('slide').appendChild(lists[0]);
-}
-document.getElementById('prev').onclick = function(){
-    let lists = document.querySelectorAll('.item');
-    document.getElementById('slide').prepend(lists[lists.length - 1]);
-}
-  
+script.js//script.jsconst reports=document.getElementByld("reports");document.getElementByld("saveBtn").addEventListener("click",()=>{const before=document.getElementByld("before").files[0];const after=document.getElementByld("after").files[0];const work=document.getElementByld("work").value;const now=new Date();const card=document.createElement("div");card.style.border="1px solid #ccc";card.style.padding="10px";card.style.marginTop="15px";card.innerHTML='<h3>${now.toLocaleDateString()}${now.toLocaleTimeString()}</h3><p>${work}</p>;const addlmg=(file)=>{if(!file) return;const img=document.createElement("img");img.style.width="120px";img.style.marginRight="10px";img.src=URL.createObjectURL(file);card.appendChild(img);};addlmg(before);addlmg(after);reports.prepend(card);document.getElementByld("work").value="";document.getElementByld("before").value="";document.getElementByld("after").value="";});
