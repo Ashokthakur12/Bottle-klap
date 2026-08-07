@@ -1,32 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VERSUNI Safety Supervisor</title>
-  <link rel="stylesheet" href="style.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VERSUNI Safety Supervisor</title>
+
+    <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
-  <header>
-    <h1>VERSUNI</h1>
-    <h2>Safety Supervisor Daily Report</h2>
-  </header>
 
-  <main>
-    <label>Before Photo</label>
-    <input type="file" id="before" accept="image/*">
+<header>
 
-    <label>After Photo</label>
-    <input type="file" id="after" accept="image/*">
+    <h1>🏭 VERSUNI</h1>
 
-    <label>Work Details</label>
-    <textarea id="work"></textarea>
+    <p>Safety Supervisor Daily Report</p>
 
-    <button id="saveBtn">Save Report</button>
+    <div id="liveTime"></div>
 
-    <div id="reports"></div>
-  </main>
+</header>
 
-  <script src="script.js"></script>
+<div class="container">
+
+<div class="card">
+
+<h2>Daily Safety Report</h2>
+
+<label>📷 Before Image</label>
+
+<input
+type="file"
+id="before"
+accept="image/*">
+
+<label>📷 After Image</label>
+
+<input
+type="file"
+id="after"
+accept="image/*">
+
+<label>📝 Work Details</label>
+
+<textarea
+id="work"
+placeholder="Write today's work..."></textarea>
+
+<button id="saveBtn">
+
+💾 Save Report
+
+</button>
+
+</div>
+
+<div id="reports">
+
+<!-- Report Cards Show Here -->
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
 </body>
+
 </html>
