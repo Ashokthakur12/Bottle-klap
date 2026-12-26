@@ -2,77 +2,102 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Message Manager</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YKTI Multi Cookie Convo System — Safe Dashboard</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#141c31;--line:#293653;--text:#eef3ff;--muted:#9eacc8;--accent:#6d8cff}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#0b1020,#172443);color:var(--text);min-height:100vh;padding:24px}
-main{max-width:760px;margin:auto}.head{margin-bottom:22px}.head h1{margin:0 0 8px;font-size:27px}.head p,.muted{color:var(--muted);line-height:1.5}
-.card{background:rgba(20,28,49,.96);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0003}
-label{display:block;font-weight:600;margin:13px 0 7px}input,textarea{width:100%;background:#0c1428;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}textarea{min-height:130px;resize:vertical}
-button{border:0;border-radius:10px;padding:11px 16px;background:var(--accent);color:white;font-weight:700;cursor:pointer;margin:8px 8px 0 0}button.secondary{background:#293653}button:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}.preview{white-space:pre-wrap;background:#0c1428;border:1px solid var(--line);padding:14px;border-radius:10px;min-height:70px;margin-top:10px}
-.notice{border-left:4px solid #e5ad48;padding:10px 13px;background:#332a1b;border-radius:7px;color:#f8e5bf;line-height:1.5}
-#count{color:var(--muted);font-size:13px;margin-top:8px}
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--panel2:#0c1423;--line:#263650;--text:#eef4ff;--muted:#9eacc2;--blue:#547dff;--green:#35c98b;--red:#ed6b76}
+*{box-sizing:border-box}body{margin:0;padding:22px;background:radial-gradient(circle at top,#1a2c50 0,#080d18 55%);font-family:Arial,sans-serif;color:var(--text)}
+main{max-width:920px;margin:auto}.top{text-align:center;padding:20px 8px}.top h1{font-size:clamp(22px,5vw,34px);margin:0 0 10px}.top p{color:var(--muted);margin:6px}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}.pill{font-size:12px;padding:7px 10px;border:1px solid var(--line);border-radius:30px;color:#c8d5ee;background:#101a2d}
+.card{background:linear-gradient(145deg,#131e32,#0e1727);border:1px solid var(--line);border-radius:15px;padding:19px;margin:15px 0;box-shadow:0 12px 28px #0003}
+h2{font-size:18px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 7px;color:#dce6f8}
+input,textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:12px;font:inherit;min-width:0}
+textarea{min-height:105px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0}
+button{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer;margin:8px 7px 0 0}
+button.secondary{background:#293954}button.danger{background:#9c3948}
+button:disabled{opacity:.5;cursor:not-allowed}
+.notice{background:#33291a;border:1px solid #70552b;color:#f5dfb5;border-radius:10px;padding:13px;line-height:1.5;font-size:13px}
+.status{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:700}.dot{width:9px;height:9px;background:var(--green);border-radius:50%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{padding:15px 10px;background:#0b1424;border:1px solid var(--line);border-radius:11px;text-align:center}.num{font-size:25px;font-weight:800}.cap{font-size:12px;color:var(--muted);margin-top:5px}
+.log{background:#060b13;border:1px solid #1c2a40;border-radius:10px;min-height:125px;padding:12px;color:#9fe2bd;font:12px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.preview{white-space:pre-wrap;background:#0b1424;border:1px solid var(--line);border-radius:9px;padding:13px;min-height:55px}
+@media(max-width:620px){body{padding:12px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:15px}}
 </style>
 </head>
 <body>
 <main>
-  <header class="head">
-    <h1>Message Manager</h1>
-    <p>Prepare, preview and copy messages from a text file. This page does not connect to Facebook or send messages automatically.</p>
-  </header>
+<header class="top">
+<h1>🔥 YKTI MULTI COOKIE CONVO SYSTEM</h1>
+<p>Safe Message Preparation Dashboard</p>
+<div class="pills"><span class="pill">LOCAL PREVIEW</span><span class="pill">NO AUTO-LOGIN</span><span class="pill">NO AUTO-SENDING</span></div>
+</header>
 
-  <section class="card">
-    <div class="notice"><strong>Security:</strong> Do not upload or paste Facebook cookies, session files, passwords or access tokens here. This offline page does not need them.</div>
-    <label for="prefix">Optional name / prefix</label>
-    <input id="prefix" type="text" placeholder="e.g. Name">
-    <label for="file">Import message text file (.txt)</label>
-    <input id="file" type="file" accept=".txt,text/plain">
-    <label for="messages">Messages (one message per line)</label>
-    <textarea id="messages" placeholder="Type messages here, one per line..."></textarea>
-    <div id="count">0 messages</div>
-  </section>
+<section class="card">
+<div class="notice"><strong>Cookie safety:</strong> Never upload or paste Facebook cookies, session files, passwords, or access tokens into an untrusted page. This dashboard intentionally does not collect cookies, connect to Facebook, or send messages.</div>
+</section>
 
-  <section class="card">
-    <h2>Preview message</h2>
-    <label for="index">Message number</label>
-    <input id="index" type="number" min="1" value="1">
-    <div class="preview" id="preview">Your preview will appear here.</div>
-    <button id="prev" class="secondary">Previous</button>
-    <button id="next" class="secondary">Next</button>
-    <button id="copy">Copy message</button>
-    <p class="muted" id="status" aria-live="polite"></p>
-  </section>
+<section class="card">
+<h2>Message Setup</h2>
+<div class="grid">
+<div><label for="hater">Hater's Name / Prefix</label><input id="hater" placeholder="Enter display name"><p class="hint">Optional text added before the preview message.</p></div>
+<div><label for="last">Last Here Name / Suffix</label><input id="last" placeholder="Enter ending text"><p class="hint">Optional text added after the preview message.</p></div>
+<div><label for="thread">Thread / Group ID (label only)</label><input id="thread" placeholder="Enter reference ID"><p class="hint">Stored only in this page's current view; not submitted anywhere.</p></div>
+<div><label for="delay">Delay (seconds) — reference only</label><input id="delay" type="number" min="0" placeholder="e.g. 5"><p class="hint">Display setting only; no task or sending timer runs.</p></div>
+</div>
+<label for="file">Messages File (.txt)</label><input id="file" type="file" accept=".txt,text/plain">
+<p class="hint">One message per line. The file is read locally in your browser for preview.</p>
+<label for="messages">Messages</label><textarea id="messages" placeholder="Write one message per line..."></textarea>
+<p class="hint" id="count">0 messages loaded</p>
+<label>Message Preview</label><div class="preview" id="preview">Your message preview appears here.</div>
+<button id="prev" class="secondary">Previous</button><button id="next" class="secondary">Next</button><button id="copy">Copy Preview</button>
+</section>
+
+<section class="card">
+<h2>Task Controls</h2>
+<p class="status"><span class="dot"></span> Status: Preview only — no active task</p>
+<label for="taskid">Enter Your Task ID</label><input id="taskid" placeholder="Task ID (display only)">
+<button id="view" class="secondary">View Task Details</button><button id="stop" class="danger">Stop Task (local demo)</button>
+<p class="hint" id="taskstatus" aria-live="polite">No task is running.</p>
+</section>
+
+<section class="card">
+<h2>Task Details</h2>
+<div class="stats">
+<div class="stat"><div class="num" id="tasknum">—</div><div class="cap">YOUR TASK ID</div></div>
+<div class="stat"><div class="num">0</div><div class="cap">Messages Sent</div></div>
+<div class="stat"><div class="num">0</div><div class="cap">Messages Failed</div></div>
+<div class="stat"><div class="num">0</div><div class="cap">Active Cookies</div></div>
+<div class="stat"><div class="num">0</div><div class="cap">Loops Completed</div></div>
+<div class="stat"><div class="num">0</div><div class="cap">Auto-Restarts</div></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Recent Messages / Live Console Logs</h2>
+<div class="log" id="logs">[READY] Safe preview dashboard loaded.
+[INFO] No cookies or credentials requested.
+[INFO] No messages sent. This page works offline for preview and copy.</div>
+</section>
 </main>
 <script>
-const fileInput=document.getElementById('file');
-const messages=document.getElementById('messages');
-const prefix=document.getElementById('prefix');
-const index=document.getElementById('index');
-const preview=document.getElementById('preview');
-const count=document.getElementById('count');
-const status=document.getElementById('status');
-function lines(){return messages.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
-function update(){
- const items=lines(); count.textContent=items.length+' message'+(items.length===1?'':'s');
- index.max=Math.max(1,items.length);
- let n=Math.min(Math.max(1,Number(index.value)||1),Math.max(1,items.length)); index.value=n;
- preview.textContent=items.length?(prefix.value.trim()?prefix.value.trim()+' ':'')+items[n-1]:'Your preview will appear here.';
+const $=id=>document.getElementById(id);
+let current=1;
+function list(){return $('messages').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
+function refresh(){
+ const a=list();$('count').textContent=a.length+' message'+(a.length===1?'':'s')+' loaded';
+ current=Math.min(Math.max(1,current),Math.max(1,a.length));
+ const raw=a[current-1]||'';
+ $('preview').textContent=raw?[$('hater').value.trim(),raw,$('last').value.trim()].filter(Boolean).join(' '):'Your message preview appears here.';
 }
-fileInput.addEventListener('change',async()=>{
- const f=fileInput.files[0]; if(!f)return;
- messages.value=await f.text(); update(); status.textContent='Text file loaded locally.';
-});
-[messages,prefix,index].forEach(el=>el.addEventListener('input',update));
-document.getElementById('prev').onclick=()=>{index.value=Math.max(1,(Number(index.value)||1)-1);update()};
-document.getElementById('next').onclick=()=>{index.value=Math.min(lines().length,(Number(index.value)||1)+1);update()};
-document.getElementById('copy').onclick=async()=>{
- if(!lines().length){status.textContent='Add or import messages first.';return}
- try{await navigator.clipboard.writeText(preview.textContent);status.textContent='Message copied. You can paste it manually where appropriate.'}
- catch(e){status.textContent='Clipboard access unavailable. Select and copy the preview manually.'}
-};
-update();
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('messages').value=await f.text();current=1;refresh();$('logs').textContent+='\\n[FILE] Local text file loaded for preview.'});
+['messages','hater','last'].forEach(id=>$(id).addEventListener('input',refresh));
+$('prev').onclick=()=>{current=Math.max(1,current-1);refresh()};
+$('next').onclick=()=>{current=Math.min(list().length,current+1);refresh()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('preview').textContent);$('taskstatus').textContent='Preview copied to clipboard.'}catch(e){$('taskstatus').textContent='Clipboard unavailable; select the preview and copy it manually.'}};
+$('view').onclick=()=>{$('tasknum').textContent=$('taskid').value.trim()||'—';$('taskstatus').textContent='Demo only: no server task exists.'};
+$('stop').onclick=()=>{$('taskstatus').textContent='No active task to stop. Preview dashboard remains available.';$('logs').textContent+='\\n[INFO] Stop clicked — no background task was running.'};
+refresh();
 </script>
 </body>
 </html>
