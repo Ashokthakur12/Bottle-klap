@@ -74,10 +74,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <section class="card">
 <h2>Task Controls</h2>
-<p class="status"><span class="dot"></span> Status: Preview only — no active task</p>
+<p class="status" id="statusLine"><span class="dot"></span> Status: Preview only — no active task</p>
 <label for="taskid">Enter Your Task ID</label><input id="taskid" placeholder="Task ID (display only)">
-<button id="view" class="secondary">View Task Details</button><button id="stop" class="danger">Stop Task (local demo)</button>
-<p class="hint" id="taskstatus" aria-live="polite">No task is running.</p>
+<button id="start">Start Running (Demo)</button>
+<button id="view" class="secondary">View Task Details</button><button id="stop" class="danger">Stop Task</button>
+<p class="hint" id="taskstatus" aria-live="polite">Ready. Demo mode only — no messages will be sent.</p>
 </section>
 
 <section class="card">
@@ -114,8 +115,21 @@ $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)re
 $('prev').onclick=()=>{current=Math.max(1,current-1);refresh()};
 $('next').onclick=()=>{current=Math.min(list().length,current+1);refresh()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('preview').textContent);$('taskstatus').textContent='Preview copied to clipboard.'}catch(e){$('taskstatus').textContent='Clipboard unavailable; select the preview and copy it manually.'}};
-$('view').onclick=()=>{$('tasknum').textContent=$('taskid').value.trim()||'—';$('taskstatus').textContent='Demo only: no server task exists.'};
-$('stop').onclick=()=>{$('taskstatus').textContent='No active task to stop. Preview dashboard remains available.';$('logs').textContent+='\\n[INFO] Stop clicked — no background task was running.'};
+let demoRunning=false;
+$('start').onclick=()=>{
+ demoRunning=true;
+ $('tasknum').textContent=$('taskid').value.trim()||'DEMO-001';
+ $('statusLine').innerHTML='<span class="dot"></span> Status: Demo running — preview only';
+ $('taskstatus').textContent='Demo started. This only changes the dashboard status; it does not connect to Facebook or send messages.';
+ $('logs').textContent+='\\n[DEMO] Start Running clicked. Preview-only demo started.';
+};
+$('view').onclick=()=>{$('tasknum').textContent=$('taskid').value.trim()||'—';$('taskstatus').textContent=demoRunning?'Demo task is marked running locally. No server task exists.':'Demo only: no active task.'};
+$('stop').onclick=()=>{
+ demoRunning=false;
+ $('statusLine').innerHTML='<span class="dot"></span> Status: Stopped — preview only';
+ $('taskstatus').textContent='Demo stopped. No background task or message sending was active.';
+ $('logs').textContent+='\\n[DEMO] Stop clicked. Local demo status stopped.';
+};
 document.querySelectorAll('input[name="cookieMode"]').forEach(radio=>{
  radio.addEventListener('change',()=>{
   const upload=radio.value==='upload' && radio.checked;
