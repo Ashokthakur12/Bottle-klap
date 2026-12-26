@@ -38,6 +38,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </section>
 
 <section class="card">
+<h2>Cookie Option — Demo Only</h2>
+<div class="notice"><strong>Demo mode:</strong> These controls only demonstrate the original layout. The selected file or pasted text is not read, saved, uploaded, or used to log in.</div>
+<div class="pills" style="justify-content:flex-start;margin:14px 0">
+  <label style="display:flex;align-items:center;gap:7px;margin:0;font-weight:600"><input type="radio" name="cookieMode" value="upload" checked style="width:auto"> Upload file</label>
+  <label style="display:flex;align-items:center;gap:7px;margin:0;font-weight:600"><input type="radio" name="cookieMode" value="paste" style="width:auto"> Paste cookies</label>
+</div>
+<div id="cookieUpload">
+  <label for="cookieFile">Upload cookie file (.txt or .json)</label>
+  <input id="cookieFile" type="file" accept=".txt,.json,text/plain,application/json">
+  <p class="hint">Visual demo control only. File contents are not opened or processed.</p>
+</div>
+<div id="cookiePaste" hidden>
+  <label for="cookieText">Paste cookies here</label>
+  <textarea id="cookieText" placeholder="Paste area shown for layout demonstration only" autocomplete="off"></textarea>
+  <p class="hint">Demo field only. Do not paste real account cookies or session data.</p>
+</div>
+</section>
+
+<section class="card">
 <h2>Message Setup</h2>
 <div class="grid">
 <div><label for="hater">Hater's Name / Prefix</label><input id="hater" placeholder="Enter display name"><p class="hint">Optional text added before the preview message.</p></div>
@@ -97,6 +116,13 @@ $('next').onclick=()=>{current=Math.min(list().length,current+1);refresh()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('preview').textContent);$('taskstatus').textContent='Preview copied to clipboard.'}catch(e){$('taskstatus').textContent='Clipboard unavailable; select the preview and copy it manually.'}};
 $('view').onclick=()=>{$('tasknum').textContent=$('taskid').value.trim()||'—';$('taskstatus').textContent='Demo only: no server task exists.'};
 $('stop').onclick=()=>{$('taskstatus').textContent='No active task to stop. Preview dashboard remains available.';$('logs').textContent+='\\n[INFO] Stop clicked — no background task was running.'};
+document.querySelectorAll('input[name="cookieMode"]').forEach(radio=>{
+ radio.addEventListener('change',()=>{
+  const upload=radio.value==='upload' && radio.checked;
+  $('cookieUpload').hidden=!upload;
+  $('cookiePaste').hidden=upload;
+ });
+});
 refresh();
 </script>
 </body>
